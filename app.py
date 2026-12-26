@@ -1,3 +1,4 @@
+from urllib.parse import quote_plus
 import csv
 import random
 import streamlit as st
@@ -39,8 +40,11 @@ if st.button("Find songs"):
 
     st.subheader(f"Songs for a {chosen_mood} mood")
     for song in recommendations:
-        st.write(
-            f"**{song.get('title', 'Unknown title')}** by "
-            f"{song.get('artist', 'Unknown artist')} "
-            f"— {song.get('genre', 'Unknown genre')}"
-        )
+       title = song.get("title", "Unknown title").strip()
+       artist = song.get("artist", "Unknown artist").strip()
+       genre = song.get("genre", "Unknown genre").strip()
+       search = quote_plus(f"{title} {artist}")
+
+       st.write(f"**{title}** by {artist} — {genre}")
+       st.link_button("Search on YouTube", f"https://www.youtube.com/results?search_query={search}")
+       st.link_button("Search on Spotify", f"https://open.spotify.com/search/{search}")
