@@ -5,7 +5,7 @@ import streamlit as st
 
 st.set_page_config(page_title="Mood Music Matcher", page_icon="🎵")
 st.title("Mood Music Matcher")
-st.write("Choose how you're feeling and get song recommendations.")
+st.write("Choose how you're feeling and get song recommendations..")
 
 try:
     with open("songs.csv", newline="", encoding="utf-8") as file:
